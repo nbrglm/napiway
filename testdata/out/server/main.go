@@ -73,8 +73,7 @@ func main() {
 		req.Write200(
 			w,
 			api.NewHealthCheck200(
-				api.NewHealthCheckResponseBody("ok"),
-			),
+				api.NewHealthCheckResponseBody("ok")),
 		)
 	})
 
@@ -168,8 +167,7 @@ func handleGetUser(w http.ResponseWriter, r *http.Request) {
 		req.Write400(
 			w,
 			api.NewGetUser400(
-				api.NewErrorResponse("Invalid request"),
-			),
+				api.NewErrorResponse("Invalid request")),
 		)
 		return
 	}
@@ -180,8 +178,7 @@ func handleGetUser(w http.ResponseWriter, r *http.Request) {
 		req.Write400(
 			w,
 			api.NewGetUser400(
-				api.NewErrorResponse("Unauthorized"),
-			),
+				api.NewErrorResponse("Unauthorized")),
 		)
 		return
 	}
@@ -192,8 +189,7 @@ func handleGetUser(w http.ResponseWriter, r *http.Request) {
 		req.Write400(
 			w,
 			api.NewGetUser400(
-				api.NewErrorResponse("Unauthorized"),
-			),
+				api.NewErrorResponse("Unauthorized")),
 		)
 		return
 	}
@@ -212,8 +208,7 @@ func handleGetUser(w http.ResponseWriter, r *http.Request) {
 		req.Write404(
 			w,
 			api.NewGetUser404(
-				api.NewErrorResponse("User not found"),
-			),
+				api.NewErrorResponse("User not found")),
 		)
 		return
 	}
@@ -307,8 +302,7 @@ func handleLogoutUser(w http.ResponseWriter, r *http.Request) {
 		req.Write400(
 			w,
 			api.NewLogoutUser400(
-				api.NewErrorResponse(debugMsg),
-			),
+				api.NewErrorResponse(debugMsg)),
 		)
 		return
 	}
@@ -346,8 +340,7 @@ func handleLogoutUser(w http.ResponseWriter, r *http.Request) {
 		req.Write400(
 			w,
 			api.NewLogoutUser400(
-				api.NewErrorResponse(debugMsg),
-			),
+				api.NewErrorResponse(debugMsg)),
 		)
 	}
 }
