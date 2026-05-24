@@ -131,8 +131,10 @@ export async function Parse{{.Name}}(resp: Response): Promise<{{.Name}}> {
   );
   {{else if .RawBody}}
   result.RawBody = resp;
-  {{end}}
   return result;
+  {{else}}
+  return result;
+  {{end}}
 }
 {{else}}
 // {{.Name}} response has no headers or body

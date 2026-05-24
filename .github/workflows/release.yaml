@@ -1,10 +1,12 @@
 name: release
+
 on:
   push:
     tags: ["v*"]
+
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: m1-nbrglm-alpine
     strategy:
       matrix:
         goos: [linux, darwin, windows]
@@ -13,18 +15,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Go
-        uses: actions/setup-go@v6
-        with:
-          go-version: "1.26"
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 25
-
       - name: Test NApiWay Generator
-        run: go test -v
+        run: go test -v ./...
 
       - name: Build NApiWay Binary
         run: |
@@ -33,9 +25,24 @@ jobs:
           go build -ldflags "-X github.com/nbrglm/napiway/version.Version=${{ github.ref_name }}" \
           -o dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }} .
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create Release on Forgejo
+        run: |
+          # Create the release if it doesn't exist yet, ignore error if already exists
+          curl -s -X POST \
+            -H "Authorization: token ${{ secrets.FORGEJO_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"tag_name\": \"${{ github.ref_name }}\", \"name\": \"${{ github.ref_name }}\", \"draft\": false, \"prerelease\": false}" \
+            "${{ secrets.FORGEJO_URL }}/api/v1/repos/${{ github.repository }}/releases" || true
+
+          # Get the release ID
+          RELEASE_ID=$(curl -s \
+            -H "Authorization: token ${{ secrets.FORGEJO_TOKEN }}" \
+            "${{ secrets.FORGEJO_URL }}/api/v1/repos/${{ github.repository }}/releases/tags/${{ github.ref_name }}" \
+            | jq -r '.id')
+
+          # Upload the binary
+          curl -s -X POST \
+            -H "Authorization: token ${{ secrets.FORGEJO_TOKEN }}" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary @dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }} \
+            "${{ secrets.FORGEJO_URL }}/api/v1/repos/${{ github.repository }}/releases/${RELEASE_ID}/assets?name=napiway-${{ matrix.goos }}-${{ matrix.goarch }}"
