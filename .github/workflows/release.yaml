@@ -26,6 +26,7 @@ jobs:
           -o dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }} .
 
       - name: Create Release on Forgejo
+        shell: bash
         run: |
           # Create the release if it doesn't exist yet, ignore error if already exists
           curl -s -X POST \
