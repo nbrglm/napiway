@@ -7,12 +7,12 @@
   "description": "TypeScript SDK for Testing API",
   
   
-  "homepage": "https://github.com/nbrglm/napiway",
+  "homepage": "https://codeberg.org/nbrglm/napiway",
   
   
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nbrglm/napiway.git"
+    "url": "git+https://codeberg.org/nbrglm/napiway.git"
   },
   
   

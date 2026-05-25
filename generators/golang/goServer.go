@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/nbrglm/napiway/spec"
-	"github.com/nbrglm/napiway/utils"
+	"codeberg.org/nbrglm/napiway/spec"
+	"codeberg.org/nbrglm/napiway/utils"
 )
 
 func GenerateServerHelpers(cfg *spec.GoServerGeneration, spc *spec.Specification) error {

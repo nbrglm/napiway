@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	sdk "github.com/nbrglm/napiway/testdata/out/go_sdk"
+	sdk "codeberg.org/nbrglm/napiway/testdata/out/go_sdk"
 )
 
 var (

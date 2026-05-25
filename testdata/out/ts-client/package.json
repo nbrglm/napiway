@@ -8,13 +8,13 @@
     "Code",
     "Generation"
   ],
-  "homepage": "https://github.com/nbrglm/napiway#readme",
+  "homepage": "https://codeberg.org/nbrglm/napiway#readme",
   "bugs": {
-    "url": "https://github.com/nbrglm/napiway/issues"
+    "url": "https://codeberg.org/nbrglm/napiway/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nbrglm/napiway.git"
+    "url": "git+https://codeberg.org/nbrglm/napiway.git"
   },
   "license": "Apache-2.0",
   "author": "NBRGLM Developers <support@nbrglm.com>",

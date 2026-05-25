@@ -6,7 +6,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/nbrglm/napiway/version"
+	"codeberg.org/nbrglm/napiway/version"
 	"github.com/spf13/cobra"
 )
 

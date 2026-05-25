@@ -8,8 +8,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/nbrglm/napiway/spec"
-	"github.com/nbrglm/napiway/utils"
+	"codeberg.org/nbrglm/napiway/spec"
+	"codeberg.org/nbrglm/napiway/utils"
 	"golang.org/x/tools/imports"
 )
 

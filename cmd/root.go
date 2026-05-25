@@ -8,9 +8,9 @@ import (
 	"path"
 
 	"github.com/goccy/go-yaml"
-	"github.com/nbrglm/napiway/generators/golang"
-	"github.com/nbrglm/napiway/generators/typescript"
-	"github.com/nbrglm/napiway/spec"
+	"codeberg.org/nbrglm/napiway/generators/golang"
+	"codeberg.org/nbrglm/napiway/generators/typescript"
+	"codeberg.org/nbrglm/napiway/spec"
 	"github.com/spf13/cobra"
 )
 
@@ -21,7 +21,7 @@ var rootCmd = &cobra.Command{
 	Long: `NapiWay is a Server and SDK generator for building APIs in Go and SDKs in multiple languages.
 	Run this command as 'napiway --config <path-to-config-file>' to generate server and SDK code.
 
-	Find more information at https://github.com/nbrglm/napiway`,
+	Find more information at https://codeberg.org/nbrglm/napiway`,
 	Run: generate,
 }
 
