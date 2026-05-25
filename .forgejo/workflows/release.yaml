@@ -87,4 +87,4 @@ jobs:
           token: ${{ forge.token }}
           tag: ${{ forge.ref_name }}
           release-dir: dist
-          release-notes: ${{ needs.changelog.outputs.notes }}
+          release-notes: ${{ steps.changelog.outputs.notes }}
