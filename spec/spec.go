@@ -344,6 +344,14 @@ type TsSDKGeneration struct {
 	// The npm package name for the generated SDK (package.json name field)
 	PackageName string `yaml:"packageName"`
 
+	// The registry URL for the generated SDK (e.g. npm registry URL)
+	//
+	// This is an optional field, used for documentation purposes in the generated README.md and .npmrc files.
+	RegistryURL *string `yaml:"registryUrl,omitempty"`
+
+	// internal, not from user input, used to keep track of the original scope name if the registry URL is provided and the package name is in the format of @scope/name.
+	ScopeName string `yaml:"-"`
+
 	// A brief description of the SDK (package.json description field)
 	Description *string `yaml:"description,omitempty"`
 
@@ -377,6 +385,23 @@ func (t *TsSDKGeneration) Validate() error {
 	}
 	if t.PackageName == "" {
 		return fmt.Errorf("packageName is required for tsSdk generation")
+	}
+	if t.RegistryURL != nil {
+		if *t.RegistryURL == "" {
+			return fmt.Errorf("registryUrl must be nonempty if provided for tsSdk generation")
+		}
+
+		if !strings.HasPrefix(t.PackageName, "@") && !strings.Contains(t.PackageName, "/") {
+			return fmt.Errorf("packageName must be a valid npm package name (must start with @ or contain a /) if registryUrl is provided for tsSdk generation")
+		}
+
+		if strings.HasPrefix(t.PackageName, "@") {
+			parts := strings.SplitN(t.PackageName, "/", 2)
+			if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+				return fmt.Errorf("packageName must be in the format of @scope/name if registryUrl is provided for tsSdk generation")
+			}
+			t.ScopeName = parts[0]
+		}
 	}
 	return nil
 }

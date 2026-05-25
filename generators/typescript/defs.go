@@ -1,5 +1,10 @@
 package typescript
 
+type TsSdkNPMRCFileData struct {
+	ScopeName   string
+	RegistryURL string
+}
+
 type TsSdkPackageJsonTemplateData struct {
 	PackageName string
 	Version     string

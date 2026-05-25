@@ -38,6 +38,11 @@ func GenerateTSSDK(genCfg spec.TsSDKGeneration, spc *spec.Specification) (err er
 		return err
 	}
 
+	err = writeNPMRC(genCfg)
+	if err != nil {
+		return err
+	}
+
 	// TODO: write README.md
 
 	// gather data
@@ -164,6 +169,28 @@ func writeTsConfigFile(genCfg spec.TsSDKGeneration) error {
 	return nil
 }
 
+func writeNPMRC(genCfg spec.TsSDKGeneration) error {
+	if genCfg.RegistryURL == nil || genCfg.ScopeName == "" {
+		// If registry URL or scope name is not provided, we don't need to generate an .npmrc
+		return nil
+	}
+
+	npmrcFilePath := path.Join(genCfg.OutputDir, ".npmrc")
+	data := TsSdkNPMRCFileData{
+		ScopeName:   genCfg.ScopeName,
+		RegistryURL: *genCfg.RegistryURL,
+	}
+	npmrcFileContent, err := createTsSDKNPMRCFile(data)
+	if err != nil {
+		return err
+	}
+	err = utils.WriteFile(npmrcFilePath, npmrcFileContent)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 func writePackageJsonFile(genCfg spec.TsSDKGeneration, spc *spec.Specification) error {
 	packageJsonFileData := TsSdkPackageJsonTemplateData{
 		PackageName: genCfg.PackageName,
@@ -221,6 +248,19 @@ func createTsSDKPackageJsonFile(packageJsonFileData *TsSdkPackageJsonTemplateDat
 		return nil, err
 	}
 	err = tmpl.ExecuteTemplate(&buf, "package.json", packageJsonFileData)
+	if err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+func createTsSDKNPMRCFile(data TsSdkNPMRCFileData) ([]byte, error) {
+	var buf bytes.Buffer
+	tmpl, err := template.ParseFS(tsTemplates, "templates/*")
+	if err != nil {
+		return nil, err
+	}
+	err = tmpl.ExecuteTemplate(&buf, ".npmrc", data)
 	if err != nil {
 		return nil, err
 	}
