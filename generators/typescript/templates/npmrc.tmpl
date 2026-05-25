@@ -1,4 +1,4 @@
 {{- define ".npmrc" -}}
 {{.ScopeName}}:registry={{.RegistryURL}}
-{{.RegistryURL}}:_authToken=${NODE_AUTH_TOKEN}
+{{slice .RegistryURL 6}}:_authToken=${NODE_AUTH_TOKEN}
 {{- end -}}

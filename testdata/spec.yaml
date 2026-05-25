@@ -2,7 +2,7 @@ name: Testing API
 apiName: TestingAPI
 version: "1.0.0"
 description: Spec for testing various features of the NApiWay Generator.
-website: https://codeberg.org/nbrglm/napiway
+website: https://github.com/nbrglm/napiway
 contact: contact@nbrglm.com
 license: Apache-2.0
 
@@ -12,7 +12,7 @@ goServer:
 
 goSdk:
   outputDir: ./out/go-sdk
-  moduleName: codeberg.org/nbrglm/napiway/testdata/out/go_sdk
+  moduleName: github.com/nbrglm/napiway/testdata/out/go_sdk
   licenseFile: ../LICENSE
 
 tsSdk:
@@ -21,8 +21,8 @@ tsSdk:
   description: TypeScript SDK for Testing API
   author: "NBRGLM Developers <support@nbrglm.com>"
   license: Apache-2.0
-  repository: git+https://codeberg.org/nbrglm/napiway.git
-  website: https://codeberg.org/nbrglm/napiway
+  repository: git+https://github.com/nbrglm/napiway.git
+  website: https://github.com/nbrglm/napiway
   keywords:
     - TypeScript
     - SDK
