@@ -1,5 +1,5 @@
-## [0.1.30-alpha] - 2026-05-25
+## [0.1.31-alpha] - 2026-05-25
 
-### 💼 Other
+### 🚀 Features
 
-- Actions Release not working (hopefully)
+- Add Scope and Registry support for generated TS SDK
