@@ -1,5 +1,5 @@
-## [0.1.31-alpha] - 2026-05-25
+## [0.1.32-alpha] - 2026-05-25
 
-### 🚀 Features
+### 🐛 Bug Fixes
 
-- Add Scope and Registry support for generated TS SDK
+- Missing Auth Token in npmrc
