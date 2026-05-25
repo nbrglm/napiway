@@ -1,22 +1,16 @@
 version: '3'
 
 tasks:
-  changelog:
-    desc: Generate changelog for the latest tag
-    cmds:
-      - git-cliff --latest -o CHANGELOG.md
-      - git add CHANGELOG.md
-      - 'git diff --cached --quiet || git commit -m "chore: update changelog"'
-
   release:
-    desc: Tag and push a new release
-    deps: [changelog]
     vars:
       TAG: '{{.TAG}}'
     preconditions:
       - sh: '[ -n "{{.TAG}}" ]'
-        msg: "TAG is required. Usage: task release TAG=v0.1.0"
+        msg: "TAG is required. Usage: task release TAG=v0.1.29-alpha"
     cmds:
+      - git-cliff --unreleased --tag {{.TAG}} -o CHANGELOG.md
+      - git add CHANGELOG.md
+      - 'git diff --cached --quiet || git commit -m "chore: update changelog"'
       - git tag {{.TAG}}
       - git push
       - git push origin {{.TAG}}
