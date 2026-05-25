@@ -6,14 +6,27 @@ on:
 
 jobs:
   release:
-    runs-on: m1-nbrglm-alpine
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         goos: [linux, darwin, windows]
         goarch: [amd64, arm64]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 25
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+
+      - name: Install jq
+        run: apt-get install -y jq
 
       - name: Test NApiWay Generator
         run: go test -v ./...
@@ -21,9 +34,11 @@ jobs:
       - name: Build NApiWay Binary
         run: |
           mkdir -p dist
+          EXT=""
+          if [ "${{ matrix.goos }}" = "windows" ]; then EXT=".exe"; fi
           GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} \
           go build -ldflags "-X github.com/nbrglm/napiway/version.Version=${{ github.ref_name }}" \
-          -o dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }} .
+          -o dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }}$EXT .
 
       - name: Create Release on Forgejo
         shell: bash
