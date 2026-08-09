@@ -7,8 +7,6 @@ import (
 	"unicode"
 )
 
-type ServerLanguage string
-
 type Specification struct {
 	// This is used in documentation.
 	Name string `yaml:"name"`
