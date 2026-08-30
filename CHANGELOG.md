@@ -1,5 +1,9 @@
-## [0.1.33-alpha] - 2026-05-25
+## [0.1.34] - 2026-08-30
 
-### 🐛 Bug Fixes
+### 💼 Other
 
-- NPMRC auth token line
+- Add Optional Auth Parameters
+
+### ⚙️ Miscellaneous Tasks
+
+- Remove unused lines of code
