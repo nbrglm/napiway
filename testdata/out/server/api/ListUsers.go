@@ -136,6 +136,8 @@ func ParseListUsersReq(w http.ResponseWriter, r *http.Request) (*ListUsersReq, e
 
 	// Atleast one auth, if any
 
+	// Optional auth, if any
+
 	return &req, nil
 }
 

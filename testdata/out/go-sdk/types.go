@@ -15,6 +15,55 @@ const RefreshTokenAuthKey = "X-App-Refresh-Token"
 
 const SessionTokenAuthKey = "X-App-Session-Token"
 
+type AmIFineResponseBody struct {
+
+	// The number of authentication parameters provided in the request.
+	//
+	// Required
+	//
+	NumAuthParams int64 `json:"NumAuthParams"`
+}
+
+// NewAmIFineResponseBody creates a new instance of AmIFineResponseBody with required fields as parameters
+func NewAmIFineResponseBody(
+
+	NumAuthParams int64,
+
+) *AmIFineResponseBody {
+	return &AmIFineResponseBody{
+
+		NumAuthParams: NumAuthParams,
+	}
+}
+
+func ParseAmIFineResponseBody(data map[string]any) (*AmIFineResponseBody, error) {
+	body := new(AmIFineResponseBody)
+
+	valNumAuthParams, ok := data["NumAuthParams"]
+	if !ok {
+
+		return body, fmt.Errorf("missing required field 'NumAuthParams'")
+
+	} else {
+
+		var valNumAuthParamsTyped int64
+		// JSON numbers are float64 by default, so we need to handle that case
+		switch v := valNumAuthParams.(type) {
+		case float64:
+			valNumAuthParamsTyped = int64(v)
+		case int64:
+			valNumAuthParamsTyped = v
+		default:
+			return body, fmt.Errorf("field 'NumAuthParams' has incorrect type")
+		}
+
+		body.NumAuthParams = valNumAuthParamsTyped
+
+	}
+
+	return body, nil
+}
+
 type CreateUserRequestBody struct {
 
 	// The age of the user to be created.

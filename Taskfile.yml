@@ -2,6 +2,7 @@ version: '3'
 
 tasks:
   release:
+    desc: "Release a new version of the project"
     vars:
       TAG: '{{.TAG}}'
     preconditions:

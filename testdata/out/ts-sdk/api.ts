@@ -64,6 +64,7 @@ export class TestingAPI {
     
     
     
+    
     requestInit.body = JSON.stringify(params.Body);
     requestInit.headers = { ...requestInit.headers, "Content-Type": "application/json"};
     
@@ -129,6 +130,7 @@ export class TestingAPI {
     
     var authSessionToken = paramToString(params.SessionTokenAuth, "auth-header: X-App-Session-Token", "string", true);
     requestInit.headers = {...requestInit.headers, "X-App-Session-Token": authSessionToken};
+    
     
     
     
@@ -203,6 +205,7 @@ export class TestingAPI {
     
     var authAPIKey = paramToString(params.APIKeyAuth, "auth-header: X-App-API-Key", "string", true);
     requestInit.headers = {...requestInit.headers, "X-App-API-Key": authAPIKey};
+    
     
     
     
@@ -293,6 +296,7 @@ export class TestingAPI {
     }
     
     
+    
     const request = new Request(url, this.addHeaders(requestInit));
     const response = await this.fetch(request);
     result.StatusCode = response.status;
@@ -351,6 +355,7 @@ export class TestingAPI {
     
     
     
+    
     requestInit.body = body;
     
     const request = new Request(url, this.addHeaders(requestInit));
@@ -378,6 +383,70 @@ export class TestingAPI {
   
   
   // Throws TestingAPIError, or a network error
+  async AmIFine(params: Models.AmIFineReq): Promise<AmIFineResult> {
+    var result = {} as AmIFineResult;
+
+    var path = "/amifine";
+    
+
+    const url = new URL(path, this.baseURL);
+    
+
+    var requestInit: RequestInit = {
+      method: "GET",
+    };
+    
+    
+    
+    var authAPIKey = paramToString(params.APIKeyAuth, "auth-header: X-App-API-Key", "string", true);
+    requestInit.headers = {...requestInit.headers, "X-App-API-Key": authAPIKey};
+    
+    
+    
+    
+    
+    
+    try {
+      var authSessionToken = paramToString(params.SessionTokenAuth, "auth-header: X-App-Session-Token", "string", true);
+      if (authSessionToken != "") {
+        requestInit.headers = {...requestInit.headers, "X-App-Session-Token": authSessionToken};
+      }
+    } catch (e) {
+      // do nothing if it's a TestingAPIError, since we mandated the setting of the param to check if it's given or not even though it's an optional auth param.
+      if (!(e instanceof TestingAPIError)) {
+        throw e;
+      }
+    }
+    
+    
+    
+    
+    const request = new Request(url, this.addHeaders(requestInit));
+    const response = await this.fetch(request);
+    result.StatusCode = response.status;
+    switch (response.status) {
+    
+      
+      case 200:
+        result.Response200 = await Models.ParseAmIFine200(response)
+        break;
+      
+    
+      
+      case 400:
+        result.Response400 = await Models.ParseAmIFine400(response)
+        break;
+      
+    
+      default:
+        result.UnknownResponse = response;
+        break;
+    }
+    return result;
+  }
+  
+  
+  // Throws TestingAPIError, or a network error
   async HealthCheck(params: Models.HealthCheckReq): Promise<HealthCheckResult> {
     var result = {} as HealthCheckResult;
 
@@ -390,6 +459,7 @@ export class TestingAPI {
     var requestInit: RequestInit = {
       method: "GET",
     };
+    
     
     
     
@@ -500,6 +570,20 @@ export type WhoAmIResult = {
   Response200: Models.WhoAmI200;
   
   
+  
+  
+  UnknownResponse: Response;
+};
+
+export type AmIFineResult = {
+  StatusCode: number;
+  
+  
+  Response200: Models.AmIFine200;
+  
+  
+  
+  Response400: Models.AmIFine400;
   
   
   UnknownResponse: Response;

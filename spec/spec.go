@@ -434,6 +434,11 @@ type EndpointAuthentication struct {
 
 	// List of IDs of authentication methods where at least one must be satisfied for this endpoint.
 	Any []string `yaml:"any"`
+
+	// List of IDs of authentication methods that are optional for this endpoint.
+	//
+	// If specified, these authentication methods can be used to access the endpoint, but are not required.
+	Optional []string `yaml:"optional,omitempty"`
 }
 
 func (ea *EndpointAuthentication) Validate(globalAuth []AuthMethod) error {
@@ -452,6 +457,11 @@ func (ea *EndpointAuthentication) Validate(globalAuth []AuthMethod) error {
 	for _, id := range ea.Any {
 		if !slices.Contains(authIDs, id) {
 			return fmt.Errorf("any: unknown auth method: %s", id)
+		}
+	}
+	for _, id := range ea.Optional {
+		if !slices.Contains(authIDs, id) {
+			return fmt.Errorf("optional: unknown auth method: %s", id)
 		}
 	}
 	return nil

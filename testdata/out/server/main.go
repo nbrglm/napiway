@@ -64,6 +64,8 @@ func main() {
 
 	mux.HandleFunc(api.WhoAmIReqRoutePath, handleWhoAmI)
 
+	mux.HandleFunc(api.AmIFineReqRoutePath, handleAmIFine)
+
 	mux.HandleFunc(api.HealthCheckReqRoutePath, func(w http.ResponseWriter, r *http.Request) {
 		req, _ := api.ParseHealthCheckReq(w, r)
 		if r.Method != api.HealthCheckReqHTTPMethod {
@@ -383,6 +385,47 @@ func handleWhoAmI(w http.ResponseWriter, r *http.Request) {
 
 	req.Write200(w, api.NewWhoAmI200(10)) // To write the status code
 	w.Write(userIdBytes)                  // Write the raw body
+}
+
+func handleAmIFine(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+
+	req, err := api.ParseAmIFineReq(w, r)
+	if err != nil {
+		debugMsg := err.Error()
+		req.Write400(w, api.NewAmIFine400(
+			api.NewErrorResponse(debugMsg),
+		))
+		return
+	}
+
+	if req.APIKeyAuth != "valid" {
+		debugMsg := "Invalid API key"
+		req.Write400(w, api.NewAmIFine400(
+			api.NewErrorResponse(debugMsg),
+		))
+		return
+	}
+
+	if req.SessionTokenAuth != nil && *req.SessionTokenAuth != "valid" {
+		debugMsg := "Invalid Session token"
+		req.Write400(w, api.NewAmIFine400(
+			api.NewErrorResponse(debugMsg),
+		))
+		return
+	}
+
+	numAuth := 1
+	if req.SessionTokenAuth != nil {
+		numAuth++
+	}
+
+	req.Write200(w, api.NewAmIFine200(
+		api.NewAmIFineResponseBody(int64(numAuth)),
+	))
 }
 
 func stdErr(exit bool, format string, a ...any) {

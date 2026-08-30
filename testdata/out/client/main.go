@@ -118,6 +118,16 @@ func main() {
 	// Store the result for printing later
 	structToMapStringBool(whoAmIResult, &result, "WhoAmI")
 
+	// Test am I fine
+	amIFineResult, err := testAmIFine(ctx, api)
+	if err != nil {
+		stdErr(false, "Test am I fine failed: %v\n", err)
+		return
+	}
+
+	// Store the result for printing later
+	structToMapStringBool(amIFineResult, &result, "AmIFine")
+
 	// Print the final result
 	printResult(result)
 }
@@ -403,6 +413,59 @@ func testWhoAmI(ctx context.Context, api *sdk.TestingAPI) (WhoAmIResult, error) 
 			}
 		}
 	}
+	return result, nil
+}
+
+type AmIFineResult struct {
+	ValidOperationWithValidAPIKey         bool
+	ValidOperationWithInvalidAPIKey       bool
+	ValidOperationWithInvalidSessionToken bool
+	ValidOperationWithValidSessionToken   bool
+}
+
+func testAmIFine(ctx context.Context, api *sdk.TestingAPI) (AmIFineResult, error) {
+	var result AmIFineResult
+
+	reqValidAPIKey := sdk.NewAmIFineReq(VALID_API_KEY)
+	resValidAPIKey, err := api.AmIFine(ctx, reqValidAPIKey)
+	if err != nil {
+		return result, err
+	}
+
+	if resValidAPIKey.StatusCode == 200 {
+		result.ValidOperationWithValidAPIKey = true
+	}
+
+	reqInvalidAPIKey := sdk.NewAmIFineReq(INVALID_API_KEY)
+	resInvalidAPIKey, err := api.AmIFine(ctx, reqInvalidAPIKey)
+	if err != nil {
+		return result, err
+	}
+
+	if resInvalidAPIKey.StatusCode == 400 {
+		result.ValidOperationWithInvalidAPIKey = true
+	}
+
+	reqInvalidSessionToken := sdk.NewAmIFineReq(VALID_API_KEY).WithSessionTokenAuth(&INVALID_SESSION_TOKEN)
+	resInvalidSessionToken, err := api.AmIFine(ctx, reqInvalidSessionToken)
+	if err != nil {
+		return result, err
+	}
+
+	if resInvalidSessionToken.StatusCode == 400 {
+		result.ValidOperationWithInvalidSessionToken = true
+	}
+
+	reqAllOk := sdk.NewAmIFineReq(VALID_API_KEY).WithSessionTokenAuth(&VALID_SESSION_TOKEN)
+	resAllOk, err := api.AmIFine(ctx, reqAllOk)
+	if err != nil {
+		return result, err
+	}
+
+	if resAllOk.StatusCode == 200 && resAllOk.Response200.Body.NumAuthParams == 2 {
+		result.ValidOperationWithValidSessionToken = true
+	}
+
 	return result, nil
 }
 

@@ -119,6 +119,8 @@ func ParseGetUserReq(w http.ResponseWriter, r *http.Request) (*GetUserReq, error
 
 	// Atleast one auth, if any
 
+	// Optional auth, if any
+
 	return &req, nil
 }
 

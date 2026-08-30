@@ -41,6 +41,8 @@ func ParseHealthCheckReq(w http.ResponseWriter, r *http.Request) (*HealthCheckRe
 
 	// Atleast one auth, if any
 
+	// Optional auth, if any
+
 	return &req, nil
 }
 

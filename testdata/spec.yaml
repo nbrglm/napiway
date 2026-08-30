@@ -96,6 +96,13 @@ schemas:
         type: int
         required: true
         description: The total number of users available.
+  - name: AmIFineResponseBody
+    description: Response body for the AmIFine endpoint.
+    properties:
+      - name: NumAuthParams
+        type: int
+        required: true
+        description: The number of authentication parameters provided in the request.
 
   - name: UserStatus
     description: Enum representing the status of a user.
@@ -321,6 +328,26 @@ endpoints:
         rawBody: true
       - status: 400
         description: Invalid Request
+  # _____________________________________________
+  # Optional Auth Params
+  # _____________________________________________
+  - name: AmIFine
+    method: GET
+    path: /amifine
+    description: Check if the user is fine. This endpoint has optional authentication parameters.
+    auth:
+      all:
+        - apiKeyAuth
+      optional:
+        - sessionTokenAuth
+    responses:
+      - status: 200
+        description: Successful response indicating the user is fine.
+        bodyName: AmIFineResponseBody
+      - status: 400
+        description: Bad Request
+        bodyName: ErrorResponse
+
   # ─────────────────────────────────────────────
   # Simple health check endpoint
   # ─────────────────────────────────────────────

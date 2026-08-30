@@ -93,6 +93,17 @@ func Parse{{.Name}}(w http.ResponseWriter, r *http.Request) (*{{.Name}}, error) 
   }
   {{end}}
 
+  // Optional auth, if any
+  {{range .AuthOptional}}
+  {{if eq .Type "header"}}
+  val{{.Name}} := r.Header.Get("{{.TransportName}}")
+  val{{.Name}} = strings.TrimSpace(val{{.Name}})
+  if val{{.Name}} != "" {
+    req.{{.Name}}Auth = &val{{.Name}}
+  }
+  {{end}}
+  {{end}}
+
   {{if and .RequestBodyName (not .RawBody)}}
   // Parse request body
   defer r.Body.Close()

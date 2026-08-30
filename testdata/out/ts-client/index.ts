@@ -48,6 +48,8 @@ async function runTests() {
 
     await testWhoAmI(api);
 
+    await testAmIFine(api);
+
     // print the results
     console.log(JSON.stringify(results, null, 2));
   } catch (e) {
@@ -337,6 +339,50 @@ async function testWhoAmI(api: sdk.TestingAPI) {
     results["WhoAmIValidRawBody"] = true;
   else
     results["WhoAmIValidRawBody"] = false;
+}
+
+async function testAmIFine(api: sdk.TestingAPI) {
+  var validReq: sdk.AmIFineReq = {
+    APIKeyAuth: VALID,
+  }
+  // No need for a try/catch as an error isn't expected for this case to pass
+  const r1 = await api.AmIFine(validReq)
+  if (r1.StatusCode == 200)
+    results["AmIFineValidOperation"] = true;
+  else
+    results["AmIFineValidOperation"] = false;
+
+  var invalidApiKeyReq: sdk.AmIFineReq = {
+    APIKeyAuth: INVALID,
+  }
+  // No need for a try/catch as an error isn't expected for this case to pass
+  const r2 = await api.AmIFine(invalidApiKeyReq)
+  if (r2.StatusCode == 400)
+    results["AmIFineInvalidAPIKey"] = true;
+  else
+    results["AmIFineInvalidAPIKey"] = false;
+
+  var invalidSessionTokenReq: sdk.AmIFineReq = {
+    APIKeyAuth: VALID,
+    SessionTokenAuth: INVALID,
+  }
+  // No need for a try/catch as an error isn't expected for this case to pass
+  const r3 = await api.AmIFine(invalidSessionTokenReq)
+  if (r3.StatusCode == 400)
+    results["AmIFineInvalidSessionToken"] = true;
+  else
+    results["AmIFineInvalidSessionToken"] = false;
+
+  var allOkReq: sdk.AmIFineReq = {
+    APIKeyAuth: VALID,
+    SessionTokenAuth: VALID,
+  }
+  // No need for a try/catch as an error isn't expected for this case to pass
+  const r4 = await api.AmIFine(allOkReq)
+  if (r4.StatusCode == 200)
+    results["AmIFineAllOk"] = true;
+  else
+    results["AmIFineAllOk"] = false;
 }
 
 // Run the test runner

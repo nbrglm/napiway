@@ -106,6 +106,8 @@ func ParseCreateUserReq(w http.ResponseWriter, r *http.Request) (*CreateUserReq,
 
 	// Atleast one auth, if any
 
+	// Optional auth, if any
+
 	// Parse request body
 	defer r.Body.Close()
 	bodyData := make(map[string]any)

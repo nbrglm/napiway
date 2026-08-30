@@ -51,8 +51,9 @@ type RequestData struct {
 
 	RequestBodyName *string
 
-	AuthAll []AuthMethodData
-	AuthAny []AuthMethodData
+	AuthAll      []AuthMethodData
+	AuthAny      []AuthMethodData
+	AuthOptional []AuthMethodData
 
 	Responses []ResponseData
 }

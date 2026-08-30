@@ -92,6 +92,8 @@ func ParseWhoAmIReq(w http.ResponseWriter, r *http.Request) (*WhoAmIReq, error) 
 
 	// Atleast one auth, if any
 
+	// Optional auth, if any
+
 	// NOTE: RawBody is true, so request body will not be handled.
 
 	return &req, nil

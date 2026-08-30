@@ -84,6 +84,17 @@ export type {{.Name}} = {
   {{.Name}}Auth?: string;
   {{end}}
 {{end}}
+{{if .AuthOptional}}
+  // Optional authentication parameters
+  {{range .AuthOptional}}
+  /**
+  * Source: {{.Type}} "{{.TransportName}}"
+  * {{if .Description}} Description: {{.Description}} {{end}}
+  * {{if .Format}} Format (NOT ENFORCED): {{.Format}} {{end}}
+  */
+  {{.Name}}Auth?: string;
+  {{end}}
+{{end}}
 {{if .RequestBodyName}}
   /**
   * Request body

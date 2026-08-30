@@ -85,13 +85,13 @@ func NewLogoutUserReq(
 	}
 }
 
-// WithRefreshTokenAuth sets the optional authentication parameter RefreshTokenAuth and returns the modified LogoutUserReq instance
+// WithRefreshTokenAuth sets the (any-optional type) authentication parameter RefreshTokenAuth and returns the modified LogoutUserReq instance
 func (o *LogoutUserReq) WithRefreshTokenAuth(value *string) *LogoutUserReq {
 	o.RefreshTokenAuth = value
 	return o
 }
 
-// WithSessionTokenAuth sets the optional authentication parameter SessionTokenAuth and returns the modified LogoutUserReq instance
+// WithSessionTokenAuth sets the (any-optional type) authentication parameter SessionTokenAuth and returns the modified LogoutUserReq instance
 func (o *LogoutUserReq) WithSessionTokenAuth(value *string) *LogoutUserReq {
 	o.SessionTokenAuth = value
 	return o

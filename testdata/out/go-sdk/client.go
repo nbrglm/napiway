@@ -753,6 +753,107 @@ func (c *TestingAPI) WhoAmI(ctx context.Context, params *WhoAmIReq, rawBody io.R
 	}
 }
 
+type AmIFineResult struct {
+
+	// Successful response indicating the user is fine.
+	Response200 *AmIFine200
+
+	// Bad Request
+	Response400 *AmIFine400
+
+	StatusCode int
+
+	// The raw http.Response for non-spec responses (e.g. 502 NGINX Error) that don't have a defined response body or headers in the spec. This allows callers to inspect the full response for debugging or error handling purposes.
+	//
+	// The client will only populate this field for responses that don't match any of the defined status codes in the spec.
+	//
+	// Callers should check the StatusCode field to determine if the response was a known spec response or an unknown response, and handle accordingly.
+	//
+	// Callers MUST CLOSE THE BODY of this response when done inspecting it to avoid resource leaks.
+	UnknownResponse *http.Response
+}
+
+func (c *TestingAPI) AmIFine(ctx context.Context, params *AmIFineReq) (AmIFineResult, *TestingAPIError) {
+	var body io.Reader
+
+	path := "/amifine"
+
+	req, err := http.NewRequestWithContext(
+		ctx,
+		"GET",
+		c.baseURL+path,
+		body,
+	)
+	if err != nil {
+		return AmIFineResult{}, &TestingAPIError{
+			Reason:  ReasonTransport,
+			Message: "failed to create HTTP request",
+			Err:     err,
+		}
+	}
+
+	authAPIKey, err := paramToString(params.APIKeyAuth, "auth parameter: APIKey", "string", true)
+	if err != nil {
+		return AmIFineResult{}, &TestingAPIError{
+			Reason:  ReasonEncoding,
+			Message: "invalid auth parameter X-App-API-Key",
+			Err:     err,
+		}
+	}
+	req.Header.Set("X-App-API-Key", authAPIKey)
+
+	authSessionToken, err := paramToString(params.SessionTokenAuth, "auth parameter: SessionToken", "*string", false)
+	if err == nil && authSessionToken != "" {
+		req.Header.Set("X-App-Session-Token", authSessionToken)
+	}
+
+	resp, err := c.do(ctx, req)
+	if err != nil {
+		return AmIFineResult{}, &TestingAPIError{
+			Reason:  ReasonTransport,
+			Message: "HTTP request failed",
+			Err:     err,
+		}
+	}
+	response := AmIFineResult{
+		StatusCode: resp.StatusCode,
+	}
+	switch resp.StatusCode {
+
+	case 200:
+
+		parsedResp, err := ParseAmIFine200(resp)
+		if err != nil {
+			response.UnknownResponse = resp
+			return response, &TestingAPIError{
+				Reason:  ReasonUnexpected,
+				Message: fmt.Sprintf("failed to parse response for status code %d", 200),
+				Err:     err,
+			}
+		}
+		response.Response200 = parsedResp
+		return response, nil
+
+	case 400:
+
+		parsedResp, err := ParseAmIFine400(resp)
+		if err != nil {
+			response.UnknownResponse = resp
+			return response, &TestingAPIError{
+				Reason:  ReasonUnexpected,
+				Message: fmt.Sprintf("failed to parse response for status code %d", 400),
+				Err:     err,
+			}
+		}
+		response.Response400 = parsedResp
+		return response, nil
+
+	default:
+		response.UnknownResponse = resp
+		return response, nil
+	}
+}
+
 type HealthCheckResult struct {
 
 	// OK

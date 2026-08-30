@@ -37,6 +37,32 @@ export const ReasonUnexpected = "unexpected";
 
 
 /**
+ * Response body for the AmIFine endpoint.
+ */
+
+export interface AmIFineResponseBody {
+  
+  
+  /**
+  * The number of authentication parameters provided in the request.
+  * Required
+  * 
+  */
+  NumAuthParams: number;
+
+  
+}
+
+
+/**
+ * createAmIFineResponseBody creates a new instance of AmIFineResponseBody with required fields as parameters
+ */
+export function createAmIFineResponseBody(props: AmIFineResponseBody): AmIFineResponseBody {
+  return props;
+}
+
+
+/**
  * Request body for creating a new user.
  */
 
@@ -422,6 +448,7 @@ export type CreateUserReq = {
 
 
 
+
   /**
   * Request body
   */
@@ -567,6 +594,7 @@ export type GetUserReq = {
   */
   SessionTokenAuth: string;
   
+
 
 
 
@@ -748,6 +776,7 @@ export type ListUsersReq = {
 
 
 
+
 };
 
 
@@ -897,6 +926,7 @@ export type LogoutUserReq = {
   
 
 
+
 };
 
 
@@ -1025,6 +1055,7 @@ export type WhoAmIReq = {
 
 
 
+
 };
 
 
@@ -1067,11 +1098,113 @@ export async function ParseWhoAmI200(resp: Response): Promise<WhoAmI200> {
 
 
 
+const AmIFineReqHTTPMethod = "GET";
+const AmIFineReqRoutePath = "/amifine";
+
+
+/**
+ * Check if the user is fine. This endpoint has optional authentication parameters.
+ */
+
+export type AmIFineReq = {
+
+
+
+
+  // Authentication parameters (all required)
+  
+  /**
+  * Required Authentication Method
+  * Source: header "X-App-API-Key"
+  *  Description: Authentication method that denotes an API key passed in the request header. 
+  *  Format (NOT ENFORCED): api_key 
+  */
+  APIKeyAuth: string;
+  
+
+
+
+  // Optional authentication parameters
+  
+  /**
+  * Source: header "X-App-Session-Token"
+  *  Description: Authentication method that denotes a session token passed in the request header. 
+  *  Format (NOT ENFORCED): session_token 
+  */
+  SessionTokenAuth?: string;
+  
+
+
+};
+
+
+
+export type AmIFine200 = {
+  
+
+  
+  /**
+  * Response body
+  */
+  Body: AmIFineResponseBody;
+  
+};
+
+export async function ParseAmIFine200(resp: Response): Promise<AmIFine200> {
+  var result = {} as AmIFine200;
+  
+  
+  // Attempt to parse response body as JSON
+  return resp.json().then(
+    body => {
+      result.Body = body as AmIFineResponseBody;
+      return result;
+    },
+    err => {
+      throw new TestingAPIError(ReasonUnexpected, "Error parsing response body for AmIFine200");
+    }
+  );
+  
+}
+
+
+
+export type AmIFine400 = {
+  
+
+  
+  /**
+  * Response body
+  */
+  Body: ErrorResponse;
+  
+};
+
+export async function ParseAmIFine400(resp: Response): Promise<AmIFine400> {
+  var result = {} as AmIFine400;
+  
+  
+  // Attempt to parse response body as JSON
+  return resp.json().then(
+    body => {
+      result.Body = body as ErrorResponse;
+      return result;
+    },
+    err => {
+      throw new TestingAPIError(ReasonUnexpected, "Error parsing response body for AmIFine400");
+    }
+  );
+  
+}
+
+
+
 const HealthCheckReqHTTPMethod = "GET";
 const HealthCheckReqRoutePath = "/health";
 
 
 export type HealthCheckReq = {
+
 
 
 

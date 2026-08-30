@@ -8,7 +8,10 @@
     "esModuleInterop": true,
     "declarationMap": true,
     "sourceMap": true,
-    "moduleResolution": "nodenext"
+    "moduleResolution": "nodenext",
+    "types": [
+      "node",
+    ]
   },
   "exclude": [
     "node_modules",

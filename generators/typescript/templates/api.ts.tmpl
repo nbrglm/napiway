@@ -83,6 +83,23 @@ export class {{.ClientName}} {
       throw new {{$clientName}}Error(ReasonEncoding, `Exactly one auth param must be set, but ${numAuthParamsSet} were set instead`);
     }
     {{end}}
+    {{if .Request.AuthOptional}}
+    {{range .Request.AuthOptional}}
+    {{if eq .Type "header"}}
+    try {
+      var auth{{.Name}} = paramToString(params.{{.Name}}Auth, "auth-header: {{.TransportName}}", "string", true);
+      if (auth{{.Name}} != "") {
+        requestInit.headers = {...requestInit.headers, "{{.TransportName}}": auth{{.Name}}};
+      }
+    } catch (e) {
+      // do nothing if it's a {{$clientName}}Error, since we mandated the setting of the param to check if it's given or not even though it's an optional auth param.
+      if (!(e instanceof {{$clientName}}Error)) {
+        throw e;
+      }
+    }
+    {{end}}
+    {{end}}
+    {{end}}
     {{if .Request.RequestBodyName}}
     requestInit.body = JSON.stringify(params.Body);
     requestInit.headers = { ...requestInit.headers, "Content-Type": "application/json"};

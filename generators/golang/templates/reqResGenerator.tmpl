@@ -54,6 +54,20 @@ type {{.Name}} struct {
   // AUTH-ANY-END
   {{end}}
 
+  {{if .AuthOptional}}
+  // The following authentication methods are optional
+  {{range .AuthOptional}}
+  // Source: {{.Type}} "{{.TransportName}}"
+  //{{if .Description}}
+  // {{.Description}}
+  //{{end}}{{if .Format}}
+  // Format (NOT ENFORCED): {{.Format}}
+  //{{end}}
+  {{.Name}}Auth *string
+  {{end}}
+  // AUTH-OPTIONAL-END
+  {{end}}
+
   {{if .RequestBodyName}}
   // Request body
   Body *{{.RequestBodyName}}

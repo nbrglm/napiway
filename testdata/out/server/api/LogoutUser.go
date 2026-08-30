@@ -120,6 +120,8 @@ func ParseLogoutUserReq(w http.ResponseWriter, r *http.Request) (*LogoutUserReq,
 		return &LogoutUserReq{}, fmt.Errorf("at least one of the following authentication parameters is required: %s", authParamsList)
 	}
 
+	// Optional auth, if any
+
 	return &req, nil
 }
 

@@ -93,7 +93,15 @@ func (o *{{ $requestName }}) With{{.Name}}(value *{{.Type}}) *{{ $requestName }}
 {{end}}
 
 {{range .AuthAny}}
-// With{{.Name}}Auth sets the optional authentication parameter {{.Name}}Auth and returns the modified {{ $requestName }} instance
+// With{{.Name}}Auth sets the (any-optional type) authentication parameter {{.Name}}Auth and returns the modified {{ $requestName }} instance
+func (o *{{ $requestName }}) With{{.Name}}Auth(value *string) *{{ $requestName }} {
+  o.{{.Name}}Auth = value
+  return o
+}
+{{end}}
+
+{{range .AuthOptional}}
+// With{{.Name}}Auth sets the (optional type) authentication parameter {{.Name}}Auth and returns the modified {{ $requestName }} instance
 func (o *{{ $requestName }}) With{{.Name}}Auth(value *string) *{{ $requestName }} {
   o.{{.Name}}Auth = value
   return o

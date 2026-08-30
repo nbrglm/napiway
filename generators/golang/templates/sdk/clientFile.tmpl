@@ -191,6 +191,16 @@ func (c *{{$clientName}}) {{.Name}}(ctx context.Context, params *{{.Request.Name
     }
   }
   {{end}}
+  {{if .Request.AuthOptional}}
+  {{range .Request.AuthOptional}}
+  {{if eq .Type "header"}}
+  auth{{.Name}}, err := paramToString(params.{{.Name}}Auth, "auth parameter: {{.Name}}", "*string", false)
+  if err == nil && auth{{.Name}} != "" {
+    req.Header.Set("{{.TransportName}}", auth{{.Name}})
+  }
+  {{end}}
+  {{end}}
+  {{end}}
   {{if .Request.QueryParams}}
   q := req.URL.Query()
   {{range .Request.QueryParams}}

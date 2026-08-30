@@ -46,7 +46,7 @@ func AuthMethodsFromSpec(specification *spec.Specification) []AuthMethodData {
 func RequestResponsesDataFromEndpointDef(endpointIdx int, specification *spec.Specification) (RequestData, error) {
 	endpoint := specification.Endpoints[endpointIdx]
 
-	var authMethodAll, authMethodAny []AuthMethodData
+	var authMethodAll, authMethodAny, authMethodOptional []AuthMethodData
 
 	if endpoint.Auth != nil {
 		var err error
@@ -55,6 +55,10 @@ func RequestResponsesDataFromEndpointDef(endpointIdx int, specification *spec.Sp
 			return RequestData{}, err
 		}
 		authMethodAny, err = getAuthMethods(specification, endpoint.Auth.Any)
+		if err != nil {
+			return RequestData{}, err
+		}
+		authMethodOptional, err = getAuthMethods(specification, endpoint.Auth.Optional)
 		if err != nil {
 			return RequestData{}, err
 		}
@@ -119,6 +123,7 @@ func RequestResponsesDataFromEndpointDef(endpointIdx int, specification *spec.Sp
 		HeaderParams:    mapSpecParamToParamData(endpoint.Headers),
 		AuthAll:         authMethodAll,
 		AuthAny:         authMethodAny,
+		AuthOptional:    authMethodOptional,
 		Responses:       responses,
 	}, nil
 }
