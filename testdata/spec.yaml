@@ -233,7 +233,6 @@ endpoints:
       - name: UserId
         type: string
         required: true
-        nonEmpty: true
         description: The unique identifier of the user.
         transportName: "userId"
     responses:

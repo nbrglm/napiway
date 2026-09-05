@@ -704,6 +704,12 @@ type Param struct {
 	//
 	// For string, required also means non-empty.
 	Required bool `yaml:"required,omitempty"`
+
+	// NOOP! only kept for error purposes.
+	//
+	// Users might assume they can specify nonEmpty here, hence to show we do not support this
+	// we use this field to throw an error during validation if they specify it.
+	NonEmpty bool `yaml:"nonEmpty,omitempty"`
 }
 
 func (p *Param) Validate() error {
@@ -724,6 +730,9 @@ func (p *Param) Validate() error {
 		// valid
 	default:
 		return fmt.Errorf("invalid param type: %s", p.Type)
+	}
+	if p.NonEmpty {
+		return fmt.Errorf("nonEmpty is not supported for params, use required instead. When you specify required: true for a string param, it will be treated as non-empty. Number/boolean params cannot be non-empty, they can only be required or optional.")
 	}
 	return nil
 }
