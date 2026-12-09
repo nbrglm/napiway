@@ -50,18 +50,18 @@ jobs:
           EXT=""
           if [ "${{ matrix.goos }}" = "windows" ]; then EXT=".exe"; fi
           GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} \
-          go build -ldflags "-X codeberg.org/nbrglm/napiway/version.Version=${{ forge.ref_name }}" \
+          go build -ldflags "-X github.com/nbrglm/napiway/version.Version=${{ github.ref_name }}" \
           -o dist/napiway-${{ matrix.goos }}-${{ matrix.goarch }}$EXT .
 
       - name: Upload Artifact
-        uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: napiway-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/
 
       - name: Upload Changelog
         if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
-        uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: changelog
           path: CHANGELOG.md
@@ -69,16 +69,17 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      contents: write
     steps:
       - name: Download all artifacts
-        uses: https://code.forgejo.org/forgejo/download-artifact@v4
+        uses: actions/download-artifact@v4
         with:
           path: dist/
           merge-multiple: true
 
-      - name: Create Release on Forgejo
-        uses: actions/forgejo-release@v2.12.0
+      - name: Create Release on GitHub
+        uses: softprops/action-gh-release@v2
         with:
-          direction: upload
-          release-dir: dist
-          release-notes-file: dist/CHANGELOG.md
+          files: dist/*
+          body_path: dist/CHANGELOG.md
