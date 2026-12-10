@@ -1,14 +1,13 @@
 # Changelog
 
-## [0.1.35] - 2026-09-05
+## [0.1.36] - 2026-12-10
+
+### Bug Fixes
+
+- Add prepare script in generated TS sdk for local file:// imports to work well
 
 ### Miscellaneous Tasks
 
-- Update changelog
-- Update changelog
-
-### Refactoring
-
-- Make putting NonEmpty in params throw an error to prevent mis-interpretation
+- Update to github actions
 
 
