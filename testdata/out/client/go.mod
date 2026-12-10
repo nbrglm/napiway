@@ -1,7 +1,7 @@
-module codeberg.org/nbrglm/napiway/testdata/out/client
+module github.com/nbrglm/napiway/testdata/out/client
 
 go 1.26.3
 
-replace codeberg.org/nbrglm/napiway/testdata/out/go_sdk => ../go-sdk
+replace github.com/nbrglm/napiway/testdata/out/go_sdk => ../go-sdk
 
-require codeberg.org/nbrglm/napiway/testdata/out/go_sdk v0.0.0-00010101000000-000000000000
+require github.com/nbrglm/napiway/testdata/out/go_sdk v0.0.0-00010101000000-000000000000

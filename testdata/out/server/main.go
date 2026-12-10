@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"os"
 
-	"codeberg.org/nbrglm/napiway/testdata/out/server/api"
+	"github.com/nbrglm/napiway/testdata/out/server/api"
 )
 
 type User struct {

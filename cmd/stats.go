@@ -20,7 +20,7 @@ import (
 	"path"
 
 	"github.com/goccy/go-yaml"
-	"codeberg.org/nbrglm/napiway/spec"
+	"github.com/nbrglm/napiway/spec"
 	"github.com/spf13/cobra"
 )
 

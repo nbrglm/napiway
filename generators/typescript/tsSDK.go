@@ -11,8 +11,8 @@ import (
 	"strings"
 	"text/template"
 
-	"codeberg.org/nbrglm/napiway/spec"
-	"codeberg.org/nbrglm/napiway/utils"
+	"github.com/nbrglm/napiway/spec"
+	"github.com/nbrglm/napiway/utils"
 )
 
 func GenerateTSSDK(genCfg spec.TsSDKGeneration, spc *spec.Specification) (err error) {

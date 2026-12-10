@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/nbrglm/napiway/spec"
-	"codeberg.org/nbrglm/napiway/utils"
+	"github.com/nbrglm/napiway/spec"
+	"github.com/nbrglm/napiway/utils"
 )
 
 func GenerateGoSDK(cfg *spec.GoSDKGeneration, spc *spec.Specification) error {

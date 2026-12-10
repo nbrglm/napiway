@@ -1,4 +1,4 @@
-module codeberg.org/nbrglm/napiway
+module github.com/nbrglm/napiway
 
 go 1.25.0
 
